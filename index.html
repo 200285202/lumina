@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Lumina Autentics | Joias que contam sua história</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fefaf5;
+            font-family: 'Montserrat', sans-serif;
+            color: #2a241f;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, .logo, .nav-links a, .hero-btn, .section-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* CORES PRINCIPAIS - VERDE ELEGANTE */
+        :root {
+            --primary-green: #2c6e3c;
+            --primary-dark: #1f4a2c;
+            --primary-light: #e6f0e6;
+            --accent-green: #3c8d4a;
+            --text-dark: #2a241f;
+            --text-light: #f9f6f0;
+        }
+
+        /* HEADER */
+        header {
+            background: #ffffffea;
+            backdrop-filter: blur(2px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid #dce8dc;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            max-width: 180px;
+            transition: 0.2s;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #2e3b2c;
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-green);
+            border-bottom: 1px solid var(--primary-green);
+            padding-bottom: 4px;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-green);
+        }
+
+        /* HERO COM VÍDEO - CORRIGIDO: MAIS CLARO */
+        .hero {
+            position: relative;
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            /* Removido filtro escuro: brightness(0.55) e contraste excessivo */
+            filter: brightness(0.85) contrast(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2); /* Overlay mais suave e claro */
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            margin: 0 auto;
+            background: rgba(30, 35, 27, 0.35); /* Fundo levemente escuro para contraste do texto */
+            backdrop-filter: blur(4px);
+            padding: 2.5rem 2rem;
+            border-radius: 32px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-btn {
+            background: var(--primary-green);
+            border: none;
+            padding: 14px 38px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        .hero-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Seções gerais */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 500;
+            color: #2a241f;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5e6e56;
+            margin-bottom: 56px;
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* FILTROS CATEGORIA */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--primary-green);
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-green);
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* Produtos Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
+            margin-top: 16px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            border: 1px solid #e0eedb;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.18);
+            border-color: #c0dbc0;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.02);
+        }
+
+        .product-info {
+            padding: 1.5rem 1.2rem 1.8rem;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 0.5rem;
+            color: #2a241f;
+        }
+
+        .product-price {
+            color: var(--primary-green);
+            font-weight: 500;
+            font-size: 1.25rem;
+            margin: 10px 0 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #6a5a4e;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .btn-quote {
+            background: transparent;
+            border: 1.5px solid var(--primary-green);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary-green);
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-quote:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* About */
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1.2;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            color: #4d3f34;
+            line-height: 1.6;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Contato + Newsletter */
+        .contact-grid {
+            display: flex;
+            gap: 2.5rem;
+            background: #fffaf5;
+            border-radius: 40px;
+            padding: 2rem;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e0eedb;
+            flex-wrap: wrap;
+        }
+
+        .contact-form, .newsletter-area {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .contact-form h3, .newsletter-area h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 1rem;
+            color: #2a241f;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: white;
+            border: 1px solid #d4e2d0;
+            border-radius: 28px;
+            font-family: 'Montserrat', sans-serif;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 2px rgba(44, 110, 60, 0.2);
+        }
+
+        .submit-btn {
+            background: var(--primary-green);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .newsletter-area p {
+            margin: 1rem 0 1.5rem;
+            color: #4d6043;
+        }
+
+        .newsletter-flex {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-flex input {
+            flex: 2;
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: 1px solid #d4e2d0;
+            background: white;
+        }
+
+        .newsletter-flex button {
+            background: transparent;
+            border: 1.5px solid var(--primary-green);
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: var(--primary-green);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .newsletter-flex button:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* FOOTER PROFISSIONAL */
+        footer {
+            background: #1c2819;
+            color: #e2e6de;
+            padding: 56px 0 32px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: #bdd4b0;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col ul {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #cfdec7;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col ul li a {
+            color: #cfdec7;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-green);
+            padding-left: 4px;
+        }
+
+        .social-icons-footer a {
+            color: #cfdec7;
+            font-size: 1.3rem;
+            margin-right: 18px;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .social-icons-footer a:hover {
+            color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 28px;
+            border-top: 1px solid #3c4a36;
+            font-size: 0.8rem;
+            color: #acbda3;
+        }
+
+        /* Botão flutuante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #20b859;
+            transform: scale(1.05);
+        }
+
+        /* Responsivo */
+        @media (max-width: 880px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background: #fffffff2;
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: 0.3s;
+                gap: 2rem;
+                box-shadow: 5px 0 20px rgba(0,0,0,0.05);
+                border-right: 1px solid #cfdec7;
+                z-index: 1000;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 0 24px;
+            }
+            .whatsapp-float {
+                width: 52px;
+                height: 52px;
+                font-size: 28px;
+                right: 20px;
+                bottom: 20px;
+            }
+            .logo img {
+                height: 48px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                min-height: 70vh;
+            }
+            .products-grid {
+                gap: 1.2rem;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-dark);
+            color: #e7efdf;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+        .toast-msg.show {
+            opacity: 1;
+            bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="#" class="logo">
+                <!-- Troque o src pelo caminho da sua logo real -->
+                <img src="logo.png" alt="Lumina Autentics Logo">
+            </a>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-gem"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#colecoes">Coleções</a></li>
+                <li><a href="#" data-filter="brinco">Brincos</a></li>
+                <li><a href="#" data-filter="colar">Colares</a></li>
+                <li><a href="#" data-filter="anel">Anéis</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero com Vídeo - agora mais claro -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Lumina Autentics</h1>
+                <p>Cada gema, uma história. Cada joia, um legado de elegância e exclusividade.</p>
+                <button class="hero-btn" id="exploreBtn">EXPLORAR COLEÇÕES</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coleções -->
+    <section id="colecoes" class="section">
+        <div class="container">
+            <div class="section-title">Coleções Lumina</div>
+            <div class="section-sub">Peças únicas em ouro 18k e gemas certificadas</div>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="brinco">Brincos</button>
+                <button class="filter-btn" data-filter="colar">Colares</button>
+                <button class="filter-btn" data-filter="anel">Anéis</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>O brilho da autenticidade</h3>
+                    <p>Na Lumina Autentics, acreditamos que joias são expressões de alma. Fundada em 2005, combinamos técnicas tradicionais da ourivesaria italiana com design contemporâneo brasileiro, criando peças que atravessam gerações.</p>
+                    <p>Trabalhamos apenas com metais nobres e gemas de procedência ética, valorizando a rastreabilidade e o luxo consciente. Cada criação é assinada por ourives especializados e acompanha certificado de autenticidade.</p>
+                    <p><i class="fas fa-gem" style="color: var(--primary-green); margin-right: 6px;"></i> Atendimento personalizado e garantia vitalícia em todas as coleções.</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&h=500&fit=crop&q=80" alt="Joalheria artesanal Lumina Autentics">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section">
+        <div class="container">
+            <div class="section-title">Atendimento Exclusivo</div>
+            <div class="section-sub">Solicite um orçamento ou agende uma consultoria privada</div>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3><i class="far fa-comment-dots"></i> Fale conosco</h3>
+                    <form id="contactForm">
+                        <div class="input-group"><input type="text" id="name" placeholder="Seu nome*" required></div>
+                        <div class="input-group"><input type="email" id="email" placeholder="E-mail*" required></div>
+                        <div class="input-group"><input type="tel" id="phone" placeholder="Telefone (opcional)"></div>
+                        <div class="input-group"><textarea rows="3" id="message" placeholder="Detalhes da sua consulta ou peça desejada..."></textarea></div>
+                        <button type="submit" class="submit-btn">Enviar mensagem <i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+                <div class="newsletter-area">
+                    <h3><i class="far fa-envelope"></i> Brilho na caixa postal</h3>
+                    <p>Receba lançamentos exclusivos e eventos especiais da Lumina Autentics.</p>
+                    <div class="newsletter-flex">
+                        <input type="email" id="newsEmail" placeholder="seuemail@exemplo.com">
+                        <button id="newsBtn">Inscrever-se</button>
+                    </div>
+                    <div style="margin-top: 32px;">
+                        <i class="fas fa-map-marker-alt" style="margin-right: 12px; color:var(--primary-green);"></i> Rua das Gemas, 456 - Jardins, São Paulo<br>
+                        <i class="fas fa-phone-alt" style="margin-right: 12px; color:var(--primary-green); margin-top: 12px;"></i> +55 (11) 91234-5678<br>
+                        <i class="fas fa-clock" style="margin-right: 12px; color:var(--primary-green); margin-top: 12px;"></i> Seg-Sex: 10h - 19h | Sáb: 10h - 14h
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Lumina Autentics</h4>
+                <p>Joalheria de alma artesanal, criando legados que brilham por gerações. Luxo consciente e design autoral.</p>
+                <div class="social-icons-footer" style="margin-top: 1rem;">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#">Atendimento</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Certificações</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Coleções</h4>
+                <ul>
+                    <li><a href="#" data-filter="brinco">Brincos</a></li>
+                    <li><a href="#" data-filter="colar">Colares</a></li>
+                    <li><a href="#" data-filter="anel">Anéis</a></li>
+                    <li><a href="#colecoes">Peças Exclusivas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone-alt"></i> +55 (11) 91234-5678</p>
+                <p><i class="fas fa-envelope"></i> contato@luminaautentics.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> R. das Gemas, 456 - SP</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Lumina Autentics Joias — Todas as peças possuem certificação e garantia. Feito com precisão e amor.
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/5511999999999?text=Olá%2C%20vim%20do%20site%20Lumina%20Autentics%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20joias." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<div id="toastMessage" class="toast-msg">✨ Mensagem enviada com sucesso!</div>
+
+<script>
+    // Produtos com categorias
+    const products = [
+        { id: 1, name: "Anel Solaris", price: "R$ 15.900", desc: "Diamante 1.2ct em anel de ouro branco 18k.", image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&h=500&fit=crop&q=80", category: "anel" },
+        { id: 2, name: "Collar Aurora", price: "R$ 24.800", desc: "Colar de elos esculturais com diamantes pavé.", image: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=500&h=500&fit=crop&q=80", category: "colar" },
+        { id: 3, name: "Brincos Lunaris", price: "R$ 9.200", desc: "Pérolas do Taiti com ouro rosé texturizado.", image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&h=500&fit=crop&q=80", category: "brinco" },
+        { id: 4, name: "Pulseira Cintilante", price: "R$ 7.450", desc: "Berilo branco e diamantes em estilo art déco.", image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500&h=500&fit=crop&q=80", category: "brinco" },
+        { id: 5, name: "Anel Imperatriz", price: "R$ 21.300", desc: "Safira azul 2ct rodeada por diamantes.", image: "https://images.unsplash.com/photo-1602751584552-8ba73aad9251?w=500&h=500&fit=crop&q=80", category: "anel" },
+        { id: 6, name: "Conjunto Orphika", price: "R$ 34.900", desc: "Esmeraldas colombianas e filigrana dourada.", image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500&h=500&fit=crop&q=80", category: "colar" },
+        { id: 7, name: "Brincos Florescer", price: "R$ 6.800", desc: "Pingentes de ouro amarelo com diamantes.", image: "https://images.unsplash.com/photo-1589674781759-21f6bbab4e78?w=500&h=500&fit=crop&q=80", category: "brinco" },
+        { id: 8, name: "Colar Esmeralda", price: "R$ 27.500", desc: "Gota de esmeralda 3ct em corrente de ouro.", image: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=500&h=500&fit=crop&q=80", category: "colar" }
+    ];
+
+    let currentFilter = "todos";
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        if (!grid) return;
+        const filtered = currentFilter === "todos" ? products : products.filter(p => p.category === currentFilter);
+        grid.innerHTML = '';
+        filtered.forEach(prod => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img class="product-img" src="${prod.image}" alt="${prod.name}" loading="lazy">
+                <div class="product-info">
+                    <h3>${prod.name}</h3>
+                    <div class="product-price">${prod.price}</div>
+                    <div class="product-desc">${prod.desc}</div>
+                    <button class="btn-quote" data-product="${prod.name}">Solicitar cotação</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        attachQuoteEvents();
+    }
+
+    function attachQuoteEvents() {
+        document.querySelectorAll('.btn-quote').forEach(btn => {
+            btn.removeEventListener('click', quoteHandler);
+            btn.addEventListener('click', quoteHandler);
+        });
+    }
+
+    function quoteHandler(e) {
+        const productName = e.currentTarget.getAttribute('data-product');
+        const contactSection = document.getElementById('contato');
+        if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const messageField = document.getElementById('message');
+        if (messageField && !messageField.value.includes(productName)) {
+            messageField.value = `Olá, tenho interesse na peça "${productName}". Gostaria de receber mais informações.`;
+            messageField.focus();
+        }
+        showToast(`🔍 Cotação para: ${productName}`, 2300);
+    }
+
+    function showToast(msg, duration = 3000) {
+        const toast = document.getElementById('toastMessage');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    // Filtros
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.getAttribute('data-filter');
+            renderProducts();
+        });
+    });
+
+    // Navegação por categoria nos links
+    const categoryLinks = document.querySelectorAll('[data-filter]');
+    categoryLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const filterValue = link.getAttribute('data-filter');
+            if (filterValue) {
+                currentFilter = filterValue;
+                const targetBtn = Array.from(filterBtns).find(btn => btn.getAttribute('data-filter') === filterValue);
+                if (targetBtn) targetBtn.click();
+                document.getElementById('colecoes').scrollIntoView({ behavior: 'smooth' });
+                if (navLinks.classList.contains('active')) navLinks.classList.remove('active');
+            } else if (link.getAttribute('href')?.startsWith('#')) {
+                const targetId = link.getAttribute('href').substring(1);
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+                if (navLinks.classList.contains('active')) navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // Formulário contato
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            if (!name || !email) { showToast('⚠️ Preencha nome e e-mail.', 2500); return; }
+            showToast('📿 Mensagem enviada! Responderemos em até 24h.', 3500);
+            contactForm.reset();
+        });
+    }
+
+    // Newsletter
+    const newsBtn = document.getElementById('newsBtn');
+    const newsEmail = document.getElementById('newsEmail');
+    if (newsBtn && newsEmail) {
+        newsBtn.addEventListener('click', () => {
+            const email = newsEmail.value.trim();
+            if (!email || !email.includes('@')) { showToast('✉️ E-mail válido necessário.', 2500); return; }
+            showToast('✨ Inscrição realizada! Novidades no seu e-mail.', 3000);
+            newsEmail.value = '';
+        });
+    }
+
+    // Menu hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    }
+
+    document.getElementById('exploreBtn')?.addEventListener('click', () => {
+        document.getElementById('colecoes').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Active scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        const scrollPos = window.scrollY + 150;
+        sections.forEach(section => {
+            const top = section.offsetTop, height = section.offsetHeight;
+            if (scrollPos >= top && scrollPos < top + height) current = section.getAttribute('id');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href')?.substring(1);
+            if (href === current) link.classList.add('active');
+            else if (current === 'home' && (!href || href === '')) link.classList.add('active');
+        });
+    });
+
+    renderProducts();
+</script>
+</body>
+</html>
